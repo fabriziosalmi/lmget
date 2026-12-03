@@ -1,24 +1,25 @@
-// lmget.org: the first visit opens on the install command alone, then an
-// iris opens from it onto the page. Once per browser and never again; never with
-// reduced motion; never when storage is off. A blocking script in the head,
-// so the choice is made before the first paint: nothing flashes. It also
-// marks <html class="js">: what needs scripts (the chat) shows from the
-// first paint, and never without them.
-document.documentElement.classList.add("js");
+// lmget.org: runs before first paint to mark <html class="js">, restore any
+// saved light/dark theme choice, and resolve the initial language from saved
+// preference or browser/OS locale (it vs en).
+const root = document.documentElement;
+root.classList.add("js");
 try {
-  if (!localStorage.getItem("lmget-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const root = document.documentElement;
-    root.classList.add("intro");
-    // the iris opens from the install command: centre it there once the
-    // page is parsed, well before it opens (0.6 s)
-    document.addEventListener("DOMContentLoaded", () => {
-      const r = document.querySelector(".hero .install")?.getBoundingClientRect();
-      if (!r) return;
-      root.style.setProperty("--iris-x", `${r.left + r.width / 2}px`);
-      root.style.setProperty("--iris-y", `${r.top + r.height / 2}px`);
-    }, { once: true });
-  }
-  localStorage.setItem("lmget-intro", "1");
+  const theme = localStorage.getItem("lmget-theme");
+  if (theme === "light" || theme === "dark") root.dataset.theme = theme;
 } catch {
-  // no storage, no intro: the page shows at once
+  // storage unavailable: follow system color-scheme
 }
+let lang = "";
+try {
+  const saved = localStorage.getItem("lmget-lang");
+  if (saved === "en" || saved === "it") lang = saved;
+} catch {
+  // storage unavailable
+}
+if (!lang) {
+  const prefs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || "en"];
+  lang = prefs.some((l) => String(l).toLowerCase().startsWith("it")) ? "it" : "en";
+}
+root.lang = lang;
