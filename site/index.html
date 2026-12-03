@@ -15,110 +15,218 @@
 <script type="module" src="/app.js"></script>
 </head>
 <body>
-<header class="bar">
-  <a class="brand" href="/"><picture><source srcset="/lmget-dark.svg" media="(prefers-color-scheme: dark)"><img src="/lmget-light.svg" alt="lmget" width="73" height="22"></picture></a>
-  <nav aria-label="Site">
-    <a href="https://github.com/fabriziosalmi/lmget#readme">Docs</a>
-    <a class="opt" href="https://github.com/fabriziosalmi/lmget/releases">Releases</a>
-    <a class="opt" href="/index.json">Signed index</a>
-    <a href="https://github.com/fabriziosalmi/lmget">GitHub</a>
-  </nav>
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="/">
+      <img class="logo-light" src="/lmget-light.svg" alt="lmget" width="73" height="22">
+      <img class="logo-dark" src="/lmget-dark.svg" alt="lmget" width="73" height="22">
+    </a>
+    <nav class="bar-jump" aria-label="Sections">
+      <a href="#use" data-i18n="nav.use">Use</a>
+      <a href="#works" data-i18n="nav.apps">Apps</a>
+      <a href="#nicknames" data-i18n="nav.nicknames">Nicknames</a>
+      <a href="#mirror" data-i18n="nav.mirrors">Mirrors</a>
+      <a href="#ask-section" data-i18n="nav.ask">Ask</a>
+    </nav>
+    <div class="bar-actions">
+      <nav aria-label="Site">
+        <a href="https://github.com/fabriziosalmi/lmget#readme" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a href="https://github.com/fabriziosalmi/lmget/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="/index.json" data-i18n="nav.index">Index</a>
+        <a href="https://github.com/fabriziosalmi/lmget" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </div>
 </header>
 
-<div class="hero">
-  <h1>Get open <span class="sr">models</span><span class="cycle" aria-hidden="true" data-words="models weights GGUFs"><span class="cycle-live">models</span></span> from their sources, verified.</h1>
-  <p class="sub">A command-line tool that downloads open model weights and checks every file against the hash its source publishes, or the one you pin.</p>
-  <div class="block install">
-    <pre><code id="install-cmd">curl -fsSL https://lmget.org/install.sh <span class="nw">| sh</span></code></pre>
-    <span class="copy" hidden>
-      <button type="button" class="copy-button" command="--copy" commandfor="install-cmd">Copy<span class="sr"> install command</span></button>
-      <span class="tip" role="status"></span>
-    </span>
-  </div>
-  <p class="alt">Windows, in PowerShell: <code>irm https://lmget.org/install.ps1 <span class="nw">| iex</span></code></p>
-  <form class="ask" id="ask" data-chat-v="" aria-label="Chat about lmget">
-    <div class="ask-row">
-      <label class="sr" for="ask-q">Ask about lmget</label>
-      <input id="ask-q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="send" maxlength="500" placeholder="Ask a question about lmget">
-      <button type="submit">Ask</button>
+<section class="hero" aria-label="Overview">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1><span data-i18n="hero.h1a">Get open</span> <span class="sr" data-i18n="hero.word">models</span><span class="cycle" aria-hidden="true" data-words="models weights GGUFs" data-words-it="modelli pesi GGUF"><span class="cycle-live">models</span></span> <span data-i18n="hero.h1b">from their sources, verified.</span></h1>
+      <p class="sub" data-i18n="hero.sub">A command-line tool that downloads open model weights and checks every file against the hash its source publishes, or the one you pin.</p>
+
+      <div class="install-box" data-os-tabs>
+        <div class="install-tabs" role="tablist" aria-label="Install method">
+          <button type="button" class="install-tab" role="tab" id="hero-tab-unix" data-os="unix" aria-selected="true" tabindex="0">macOS / Linux</button>
+          <button type="button" class="install-tab" role="tab" id="hero-tab-win" data-os="win" aria-selected="false" tabindex="-1">Windows (PowerShell)</button>
+        </div>
+        <div class="block install" role="tabpanel" aria-labelledby="hero-tab-unix" data-os-panel="unix">
+          <pre class="unix"><code id="install-cmd">curl -fsSL https://lmget.org/install.sh <span class="nw">| sh</span></code></pre>
+          <span class="copy" hidden>
+            <button type="button" class="copy-button" command="--copy" commandfor="install-cmd" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> macOS and Linux install command</span></button>
+            <span class="sr" role="status"></span>
+          </span>
+        </div>
+        <div class="block install" role="tabpanel" aria-labelledby="hero-tab-win" data-os-panel="win" hidden>
+          <pre class="win"><code id="install-cmd-win">irm https://lmget.org/install.ps1 <span class="nw">| iex</span></code></pre>
+          <span class="copy" hidden>
+            <button type="button" class="copy-button" command="--copy" commandfor="install-cmd-win" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> Windows PowerShell install command</span></button>
+            <span class="sr" role="status"></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-links">
+        <a class="hero-link" href="#ask-section" id="jump-ask" data-i18n="hero.askLink">Ask a question about lmget &darr;</a>
+        <a class="hero-link" href="https://github.com/fabriziosalmi/lmget#readme" target="_blank" rel="noopener noreferrer" data-i18n="hero.docsLink">Read the docs</a>
+      </div>
     </div>
-    <p class="ask-note"><span class="ask-note-text">No model behind this chat: every answer is written beforehand and checked against lmget's code.</span> <button type="button" class="ask-lang" lang="it">In italiano</button></p>
-    <div class="ask-log" aria-live="polite" hidden></div>
-  </form>
+
+    <aside class="builder" id="builder" aria-label="Interactive command builder">
+      <div class="builder-head">
+        <span class="builder-title" data-i18n="builder.title">Build a command</span>
+        <span class="builder-badge" id="builder-badge" data-i18n="builder.badge">signed aliases</span>
+      </div>
+
+      <div class="builder-group">
+        <span class="builder-label" id="builder-model-label" data-i18n="builder.model">1. Model nickname</span>
+        <div class="builder-pills" id="builder-models" role="group" aria-labelledby="builder-model-label">
+          <button type="button" class="pill" data-model="qwen" aria-pressed="true">qwen</button>
+          <button type="button" class="pill" data-model="gemma" aria-pressed="false">gemma</button>
+          <button type="button" class="pill" data-model="smollm" aria-pressed="false">smollm</button>
+          <button type="button" class="pill" data-model="whisper" aria-pressed="false">whisper</button>
+          <button type="button" class="pill" data-model="embed" aria-pressed="false">embed</button>
+          <button type="button" class="pill" data-model="granite" aria-pressed="false">granite</button>
+        </div>
+      </div>
+
+      <div class="builder-group">
+        <span class="builder-label" id="builder-target-label" data-i18n="builder.target">2. Where your tool looks</span>
+        <div class="builder-pills" id="builder-targets" role="group" aria-labelledby="builder-target-label">
+          <button type="button" class="pill" data-target="" aria-pressed="true">Auto</button>
+          <button type="button" class="pill" data-target="hf" aria-pressed="false">HF cache</button>
+          <button type="button" class="pill" data-target="ollama" aria-pressed="false">Ollama</button>
+          <button type="button" class="pill" data-target="omlx" aria-pressed="false">oMLX</button>
+          <button type="button" class="pill" data-target="lmstudio" aria-pressed="false">LM Studio</button>
+          <button type="button" class="pill" data-target="jan" aria-pressed="false">Jan</button>
+          <button type="button" class="pill" data-target="comfyui" aria-pressed="false">ComfyUI</button>
+          <button type="button" class="pill" data-target="dir:./models" aria-pressed="false" data-i18n="builder.dir">Directory</button>
+        </div>
+      </div>
+
+      <div class="builder-out">
+        <div class="block builder-cmd">
+          <pre><code id="builder-code">lmget qwen</code></pre>
+          <span class="copy" hidden>
+            <button type="button" class="copy-button copy-dark" command="--copy" commandfor="builder-code" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> generated lmget command</span></button>
+            <span class="sr" role="status"></span>
+          </span>
+        </div>
+        <p class="builder-meta" id="builder-meta" data-i18n="builder.meta">Reads your machine's memory and installed apps, proposes the variant that fits, and asks before downloading.</p>
+      </div>
+    </aside>
+  </div>
+
   <div class="facts pending" id="facts" aria-hidden="true"><div class="stat"><span class="stat-value">0</span><span class="stat-label">models mirrored</span></div><div class="stat"><span class="stat-value">0</span><span class="stat-label">verified by sha256</span></div><div class="stat"><span class="stat-value">0</span><span class="stat-label">mirror nodes</span></div><div class="stat"><span class="stat-value">0</span><span class="stat-label">signed nicknames</span></div><div class="stat"><span class="stat-value">0</span><span class="stat-label">until the signature expires</span></div></div>
-</div>
+</section>
 
 <figure class="flow"><picture><source media="(max-width: 720px)" srcset="/flow-narrow.svg" width="360" height="726"><img src="/flow.svg" alt="lmget takes a model from Hugging Face, ModelScope, the Ollama registry, OCI registries or an https URL, or from its mirror nodes when the source fails; pins the commit, verifies every sha256, checks the content and stores each file once; and links it into the Hugging Face cache, Ollama, oMLX, LM Studio, Jan, LocalAI, exo, ComfyUI, colibri or a directory." width="960" height="440"></picture></figure>
 
 <main>
   <section aria-labelledby="use">
     <header>
-      <h2 id="use">Use</h2>
-      <p>A name in, a verified model where your tools look.</p>
+      <h2 id="use"><span data-i18n="sec.use">Use</span> <a class="anchor" href="#use" aria-label="Link to Use section">#</a></h2>
+      <p data-i18n="sec.useSub">A name in, a verified model where your tools look.</p>
     </header>
     <dl class="cmds">
-      <div><dt><code>lmget qwen</code></dt><dd>A nickname: lmget reads this machine's memory and the apps installed, proposes the Qwen3.5 variant that fits, and asks before downloading.</dd></div>
-      <div><dt><code>lmget Qwen/Qwen3-0.6B</code></dt><dd>Downloads, verifies and links into the Hugging Face cache.</dd></div>
-      <div><dt><code>lmget info Qwen/Qwen3-0.6B</code></dt><dd>Shows the plan and downloads no weights.</dd></div>
-      <div><dt><code>lmget mlx-community/Qwen3.5-0.8B-4bit <span class="nw">--to omlx</span></code></dt><dd>Links into oMLX. <code class="nw">--to lmstudio</code>, <code class="nw">--to jan</code>, <code class="nw">--to localai</code>, <code class="nw">--to exo</code>, <code class="nw">--to colibri</code> and <code class="nw">--to comfyui</code> link into those apps.</dd></div>
-      <div><dt><code>lmget ollama:smollm2:135m</code></dt><dd>Lands in Ollama, ready for <code class="nw">ollama run</code>.</dd></div>
+      <div><dt><code id="cmd-1">lmget qwen</code><span class="copy-inline" hidden><button type="button" class="copy-button copy-mini" command="--copy" commandfor="cmd-1" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> lmget qwen</span></button><span class="sr" role="status"></span></span></dt><dd data-i18n="use.1">A nickname: lmget reads this machine's memory and the apps installed, proposes the Qwen3.5 variant that fits, and asks before downloading.</dd></div>
+      <div><dt><code id="cmd-2">lmget Qwen/Qwen3-0.6B</code><span class="copy-inline" hidden><button type="button" class="copy-button copy-mini" command="--copy" commandfor="cmd-2" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> lmget Qwen/Qwen3-0.6B</span></button><span class="sr" role="status"></span></span></dt><dd data-i18n="use.2">Downloads, verifies and links into the Hugging Face cache.</dd></div>
+      <div><dt><code id="cmd-3">lmget info Qwen/Qwen3-0.6B</code><span class="copy-inline" hidden><button type="button" class="copy-button copy-mini" command="--copy" commandfor="cmd-3" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> lmget info Qwen/Qwen3-0.6B</span></button><span class="sr" role="status"></span></span></dt><dd data-i18n="use.3">Shows the plan and downloads no weights.</dd></div>
+      <div><dt><code id="cmd-4">lmget mlx-community/Qwen3.5-0.8B-4bit <span class="nw">--to omlx</span></code><span class="copy-inline" hidden><button type="button" class="copy-button copy-mini" command="--copy" commandfor="cmd-4" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> lmget mlx-community/Qwen3.5-0.8B-4bit --to omlx</span></button><span class="sr" role="status"></span></span></dt><dd><span data-i18n="use.4a">Links into oMLX.</span> <code class="nw">--to lmstudio</code>, <code class="nw">--to jan</code>, <code class="nw">--to localai</code>, <code class="nw">--to exo</code>, <code class="nw">--to colibri</code> <span data-i18n="use.4b">and</span> <code class="nw">--to comfyui</code> <span data-i18n="use.4c">link into those apps.</span></dd></div>
+      <div><dt><code id="cmd-5">lmget ollama:smollm2:135m</code><span class="copy-inline" hidden><button type="button" class="copy-button copy-mini" command="--copy" commandfor="cmd-5" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> lmget ollama:smollm2:135m</span></button><span class="sr" role="status"></span></span></dt><dd><span data-i18n="use.5">Lands in Ollama, ready for</span> <code class="nw">ollama run</code>.</dd></div>
     </dl>
   </section>
 
   <section aria-labelledby="run">
     <header>
-      <h2 id="run">A real run</h2>
-      <p>Every file checked against the hash its source publishes.</p>
+      <h2 id="run"><span data-i18n="sec.run">A real run</span> <a class="anchor" href="#run" aria-label="Link to A real run section">#</a></h2>
+      <p data-i18n="sec.runSub">Every file checked against the hash its source publishes.</p>
     </header>
     <div>
       <figure class="term">
-        <figcaption><span>lmget v0.1.0</span><span>recorded 2026-11-17</span></figcaption>
+        <figcaption>
+          <span class="term-meta">lmget v0.1.0</span>
+          <span class="term-date">recorded 2026-11-17</span>
+        </figcaption>
         <pre tabindex="0" aria-label="Output of a real lmget run"><code><span class="d">$</span> lmget <span class="nw">sentence-transformers/</span><wbr><span class="nw">all-MiniLM-L6-v2</span> <span class="nw">--include config.json</span> <span class="nw">--include tokenizer.json</span> <span class="nw">--include model.safetensors</span> <span class="nw">--to none</span> <span class="nw">--plain</span>
 <span class="d">plan</span>  <span class="nw">commit 1110a24</span>  apache-2.0  <span class="nw">4 files</span>  <span class="nw">91.3 MB</span>
 <span class="d">skip</span>  <span class="nw">26 files</span> not included
-<span class="ok">&#10003;</span> 1_Pooling/config.json  <span class="d h" title="sha256 4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23">sha256 4be450dd&hellip;0ffc23</span>
-<span class="ok">&#10003;</span> config.json            <span class="d h" title="sha256 953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41">sha256 953f9c0d&hellip;908b41</span>
-<span class="ok">&#10003;</span> model.safetensors      <span class="d h" title="sha256 53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db">sha256 53aa5117&hellip;28d9db</span>
-<span class="ok">&#10003;</span> tokenizer.json         <span class="d h" title="sha256 be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037">sha256 be50c362&hellip;572037</span><!-- gitleaks:allow: public Hugging Face digests -->
+<span class="ok">&#10003;</span> 1_Pooling/config.json  <button type="button" class="d h" data-full="sha256 4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23" data-short="sha256 4be450dd…0ffc23" aria-expanded="false" title="Click to toggle full sha256">sha256 4be450dd&hellip;0ffc23</button>
+<span class="ok">&#10003;</span> config.json            <button type="button" class="d h" data-full="sha256 953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41" data-short="sha256 953f9c0d…908b41" aria-expanded="false" title="Click to toggle full sha256">sha256 953f9c0d&hellip;908b41</button>
+<span class="ok">&#10003;</span> model.safetensors      <button type="button" class="d h" data-full="sha256 53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db" data-short="sha256 53aa5117…28d9db" aria-expanded="false" title="Click to toggle full sha256">sha256 53aa5117&hellip;28d9db</button>
+<span class="ok">&#10003;</span> tokenizer.json         <button type="button" class="d h" data-full="sha256 be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037" data-short="sha256 be50c362…572037" aria-expanded="false" title="Click to toggle full sha256">sha256 be50c362&hellip;572037</button><!-- gitleaks:allow: public Hugging Face digests -->
 <span class="d">done</span>  <span class="nw">91.3 MB</span> in <span class="nw">13.8 s</span></code></pre>
       </figure>
-      <p class="note">The output of <code>--plain</code>, set in columns, with each sha256 shortened (point at one to see it whole; narrow screens leave them out). Each is the one Hugging Face publishes for that file at that commit.</p>
+      <p class="note" data-i18n="run.note">The output of --plain, set in columns, with each sha256 shortened (click or tap a digest to expand it in full; narrow screens leave them out). Each is the one Hugging Face publishes for that file at that commit.</p>
     </div>
   </section>
 
   <section aria-labelledby="what">
     <header>
-      <h2 id="what">What it does</h2>
-      <p>From Hugging Face (ModelScope as a second origin), the Ollama registry, OCI registries and https URLs.</p>
+      <h2 id="what"><span data-i18n="sec.what">What it does</span> <a class="anchor" href="#what" aria-label="Link to What it does section">#</a></h2>
+      <p data-i18n="sec.whatSub">From Hugging Face (ModelScope as a second origin), the Ollama registry, OCI registries and https URLs.</p>
     </header>
     <ul class="features">
-      <li><h3>Every file verified</h3><p>Checked against the hash its source publishes, or the one you pin.</p></li>
-      <li><h3>No hidden pickle</h3><p>Pickle content under another name is refused; pickle weights are skipped when safetensors exist.</p></li>
-      <li><h3>Stored once</h3><p>Parallel, resumable downloads, each file stored once by sha256.</p></li>
-      <li><h3>Where your tools look</h3><p>Linked into the Hugging Face cache, Ollama, oMLX, LM Studio, Jan, LocalAI, exo, colibri, ComfyUI or a directory.</p></li>
-      <li><h3>Nicknames</h3><p><code>qwen</code>, <code>whisper</code> or <code>embed</code> pick the variant that fits the machine; the list is signed like the index.</p></li>
-      <li><h3>When the source fails</h3><p>A signed index and mirror nodes keep the models it lists available, even to a first run.</p></li>
+      <li>
+        <h3 data-i18n="feat.1t">Every file verified</h3>
+        <p data-i18n="feat.1p">Checked against the hash its source publishes, or the one you pin.</p>
+      </li>
+      <li>
+        <h3 data-i18n="feat.2t">No hidden pickle</h3>
+        <p data-i18n="feat.2p">Pickle content under another name is refused; pickle weights are skipped when safetensors exist.</p>
+      </li>
+      <li>
+        <h3 data-i18n="feat.3t">Stored once</h3>
+        <p data-i18n="feat.3p">Parallel, resumable downloads, each file stored once by sha256.</p>
+      </li>
+      <li>
+        <h3 data-i18n="feat.4t">Where your tools look</h3>
+        <p data-i18n="feat.4p">Linked into the Hugging Face cache, Ollama, oMLX, LM Studio, Jan, LocalAI, exo, colibri, ComfyUI or a directory.</p>
+      </li>
+      <li>
+        <h3 data-i18n="feat.5t">Nicknames</h3>
+        <p data-i18n="feat.5p">qwen, whisper or embed pick the variant that fits the machine; the list is signed like the index.</p>
+      </li>
+      <li>
+        <h3 data-i18n="feat.6t">When the source fails</h3>
+        <p data-i18n="feat.6p">A signed index and mirror nodes keep the models it lists available, even to a first run.</p>
+      </li>
     </ul>
   </section>
 
   <section aria-labelledby="works">
     <header>
-      <h2 id="works">Works with</h2>
-      <p>Read from each project's source or documentation on <span class="nw">2026-11-18</span>. Folders and layouts are in the <a href="https://github.com/fabriziosalmi/lmget#apps">README</a>.</p>
+      <h2 id="works"><span data-i18n="sec.works">Works with</span> <a class="anchor" href="#works" aria-label="Link to Works with section">#</a></h2>
+      <p><span data-i18n="sec.worksSubA">Read from each project's source or documentation on</span> <span class="nw">2026-11-18</span>. <span data-i18n="sec.worksSubB">Folders and layouts are in the</span> <a href="https://github.com/fabriziosalmi/lmget#apps" target="_blank" rel="noopener noreferrer">README</a>.</p>
     </header>
     <dl class="works">
-      <div><dt>The Hugging Face cache <code>--to hf</code></dt><dd><span class="nw">transformers</span>, <span class="nw">sentence-transformers</span>, <span class="nw">llama.cpp -hf</span>, <span class="nw">Goose's local inference</span>, <span class="nw">Lemonade</span></dd></div>
-      <div><dt>Ollama <code>--to ollama</code></dt><dd><span class="nw">Ollama</span>, <span class="nw">RamaLama's ollama://</span> models, and the apps that ask Ollama: <span class="nw">Open WebUI</span>, <span class="nw">Page Assist</span>, <span class="nw">Hollama</span>, <span class="nw">Oterm</span></dd></div>
-      <div><dt>Their own folders</dt><dd><span class="nw">oMLX</span>, <span class="nw">LM Studio</span>, <span class="nw">Jan</span>, <span class="nw">LocalAI</span>, <span class="nw">exo</span>, <span class="nw">colibri</span>, <span class="nw">ComfyUI</span></dd></div>
-      <div><dt>A plain directory <code>--to dir:PATH</code></dt><dd><span class="nw">Text Generation WebUI</span>, and apps given a file path: <span class="nw">KoboldCpp</span>, <span class="nw">llamafile</span>, <span class="nw">llama-server</span></dd></div>
-      <div><dt>Through a server</dt><dd>Apps that keep no model files of their own use the models of the local server they ask, which lmget fills: <span class="nw">LobeChat</span>, <span class="nw">LibreChat</span>, <span class="nw">Cherry Studio</span>, <span class="nw">Chatbox</span>, <span class="nw">SillyTavern</span>, <span class="nw">Dify</span>, <span class="nw">Langflow</span></dd></div>
+      <div>
+        <dt><span class="ico ico-lg ico-huggingface" aria-hidden="true"></span><span><span data-i18n="works.1">The Hugging Face cache</span> <code>--to hf</code></span></dt>
+        <dd class="app-chips"><span class="chip"><span class="ico ico-huggingface" aria-hidden="true"></span>transformers</span><span class="chip"><span class="ico ico-huggingface" aria-hidden="true"></span>sentence-transformers</span><span class="chip">llama.cpp -hf</span><span class="chip">Goose local inference</span><span class="chip">Lemonade</span></dd>
+      </div>
+      <div>
+        <dt><span class="ico ico-lg ico-ollama" aria-hidden="true"></span><span>Ollama <code>--to ollama</code></span></dt>
+        <dd class="app-chips"><span class="chip"><span class="ico ico-ollama" aria-hidden="true"></span>Ollama</span><span class="chip">RamaLama ollama://</span><span class="chip"><span class="ico ico-openwebui" aria-hidden="true"></span>Open WebUI</span><span class="chip">Page Assist</span><span class="chip">Hollama</span><span class="chip">Oterm</span></dd>
+      </div>
+      <div>
+        <dt><span class="ico ico-lg ico-folder" aria-hidden="true"></span><span><span data-i18n="works.3">Their own folders</span> <code>--to &lt;app&gt;</code></span></dt>
+        <dd class="app-chips"><span class="chip">oMLX</span><span class="chip"><span class="ico ico-lmstudio" aria-hidden="true"></span>LM Studio</span><span class="chip">Jan</span><span class="chip">LocalAI</span><span class="chip">exo</span><span class="chip">colibri</span><span class="chip"><span class="ico ico-comfyui" aria-hidden="true"></span>ComfyUI</span></dd>
+      </div>
+      <div>
+        <dt><span class="ico ico-lg ico-terminal" aria-hidden="true"></span><span><span data-i18n="works.4">A plain directory</span> <code>--to dir:PATH</code></span></dt>
+        <dd class="app-chips"><span class="chip">Text Generation WebUI</span><span class="chip">KoboldCpp</span><span class="chip">llamafile</span><span class="chip">llama-server</span></dd>
+      </div>
+      <div>
+        <dt><span class="ico ico-lg ico-server" aria-hidden="true"></span><span data-i18n="works.5">Through a local server</span></dt>
+        <dd class="app-chips"><span class="chip"><span class="ico ico-lobechat" aria-hidden="true"></span>LobeChat</span><span class="chip">LibreChat</span><span class="chip"><span class="ico ico-cherrystudio" aria-hidden="true"></span>Cherry Studio</span><span class="chip">Chatbox</span><span class="chip"><span class="ico ico-sillytavern" aria-hidden="true"></span>SillyTavern</span><span class="chip"><span class="ico ico-dify" aria-hidden="true"></span>Dify</span><span class="chip"><span class="ico ico-langflow" aria-hidden="true"></span>Langflow</span></dd>
+      </div>
     </dl>
   </section>
 
   <section aria-labelledby="nicknames">
     <header>
-      <h2 id="nicknames">Nicknames</h2>
-      <p>One name, the variant that fits: lmget picks it and asks before downloading.</p>
+      <h2 id="nicknames"><span data-i18n="sec.nick">Nicknames</span> <a class="anchor" href="#nicknames" aria-label="Link to Nicknames section">#</a></h2>
+      <p data-i18n="sec.nickSub">One name, the variant that fits: lmget picks it and asks before downloading.</p>
     </header>
     <div id="aliases-panel">
       <p class="note">The <a href="/aliases.json">signed nickname list</a> maps names such as <code>qwen</code> to the variants of a model family.</p>
@@ -127,32 +235,85 @@
 
   <section aria-labelledby="mirror">
     <header>
-      <h2 id="mirror">Mirrored models</h2>
-      <p>Served by the project's nodes when the source fails, every file listed with its sha256.</p>
+      <h2 id="mirror"><span data-i18n="sec.mirror">Mirrored models</span> <a class="anchor" href="#mirror" aria-label="Link to Mirrored models section">#</a></h2>
+      <p data-i18n="sec.mirrorSub">Served by the project's nodes when the source fails, every file listed with its sha256.</p>
     </header>
     <div id="index-panel">
       <p class="note">The <a href="/index.json">signed index</a> lists the models the project mirrors and the nodes that serve them. lmget verifies its minisign signature before using it.</p>
     </div>
   </section>
 
+  <section id="ask-section" aria-labelledby="ask-heading">
+    <header>
+      <h2 id="ask-heading"><span data-i18n="sec.ask">Ask about lmget</span> <a class="anchor" href="#ask-section" aria-label="Link to Ask section">#</a></h2>
+      <p data-i18n="sec.askSub">No LLM behind this box: every answer is pre-written and verified against lmget's code.</p>
+    </header>
+    <div class="ask-card">
+      <div class="ask-head">
+        <span class="ask-head-title" data-i18n="ask.head">Verified answers</span>
+        <button type="button" class="ask-clear" id="ask-clear" data-i18n="ask.clear" hidden>Clear</button>
+      </div>
+      <form class="ask" id="ask" data-chat-v="" aria-label="Chat about lmget">
+        <div class="ask-log" aria-live="polite" hidden></div>
+        <div class="ask-starters" role="group" aria-label="Suggested questions">
+          <button type="button" class="ask-chip" data-starter="0">Why not just use huggingface-cli?</button>
+          <button type="button" class="ask-chip" data-starter="1">Why not just use ollama pull?</button>
+          <button type="button" class="ask-chip" data-starter="2">Is lmget safe?</button>
+          <button type="button" class="ask-chip" data-starter="3">Does lmget work offline?</button>
+        </div>
+        <div class="ask-row">
+          <label class="sr" for="ask-q" data-i18n="sec.ask">Ask about lmget</label>
+          <input id="ask-q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="send" maxlength="500" placeholder="Ask a question about lmget">
+          <button type="submit" data-i18n="ask.btn">Ask</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <section aria-labelledby="install">
     <header>
-      <h2 id="install">Install</h2>
-      <p>macOS, Linux and Windows, amd64 and arm64.</p>
+      <h2 id="install"><span data-i18n="sec.install">Install</span> <a class="anchor" href="#install" aria-label="Link to Install section">#</a></h2>
+      <p data-i18n="sec.installSub">macOS, Linux and Windows, amd64 and arm64.</p>
     </header>
-    <p class="note">The <a href="/install.sh">script</a> checks the archive against the release's checksums and, when <code>gh</code> is installed and signed in, its build provenance, then installs into <code class="nw">~/.local/bin</code>. Or take an archive from the <a href="https://github.com/fabriziosalmi/lmget/releases/latest">latest release</a> (<span class="nw">v0.5.0</span>, <span class="nw">2026-11-19</span>).</p>
+    <div>
+      <div class="install-box install-box-foot" data-os-tabs>
+        <div class="install-tabs" role="tablist" aria-label="Install method">
+          <button type="button" class="install-tab" role="tab" id="foot-tab-unix" data-os="unix" aria-selected="true" tabindex="0">macOS / Linux</button>
+          <button type="button" class="install-tab" role="tab" id="foot-tab-win" data-os="win" aria-selected="false" tabindex="-1">Windows (PowerShell)</button>
+        </div>
+        <div class="block install" role="tabpanel" aria-labelledby="foot-tab-unix" data-os-panel="unix">
+          <pre class="unix"><code id="foot-install-cmd">curl -fsSL https://lmget.org/install.sh <span class="nw">| sh</span></code></pre>
+          <span class="copy" hidden>
+            <button type="button" class="copy-button" command="--copy" commandfor="foot-install-cmd" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> macOS and Linux install command</span></button>
+            <span class="sr" role="status"></span>
+          </span>
+        </div>
+        <div class="block install" role="tabpanel" aria-labelledby="foot-tab-win" data-os-panel="win" hidden>
+          <pre class="win"><code id="foot-install-cmd-win">irm https://lmget.org/install.ps1 <span class="nw">| iex</span></code></pre>
+          <span class="copy" hidden>
+            <button type="button" class="copy-button" command="--copy" commandfor="foot-install-cmd-win" data-label="Copy"><span class="copy-label" data-i18n="btn.copy">Copy</span><span class="sr"> Windows PowerShell install command</span></button>
+            <span class="sr" role="status"></span>
+          </span>
+        </div>
+      </div>
+      <p class="note"><span data-i18n="install.noteA">The</span> <a href="/install.sh" data-i18n="install.script">script</a> <span data-i18n="install.noteB">checks the archive against the release's checksums and, when</span> <code>gh</code> <span data-i18n="install.noteC">is installed and signed in, its build provenance, then installs into</span> <code class="nw">~/.local/bin</code>. <span data-i18n="install.noteD">Or take an archive from the</span> <a href="https://github.com/fabriziosalmi/lmget/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="install.latest">latest release</a> (<span class="nw">v0.5.1</span>, <span class="nw">2026-12-03</span>).</p>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
   <nav aria-label="Project links">
-    <a href="https://github.com/fabriziosalmi/lmget">Source</a>
-    <a href="https://github.com/fabriziosalmi/lmget/releases">Releases</a>
-    <a href="/index.json">Signed index</a>
-    <a href="https://github.com/fabriziosalmi/lmget/security/policy">Security</a>
-    <a href="https://fabriziosalmi.github.io/privacy.html">Privacy</a>
+    <a href="https://github.com/fabriziosalmi/lmget" target="_blank" rel="noopener noreferrer" data-i18n="foot.source">Source</a>
+    <a href="https://github.com/fabriziosalmi/lmget/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+    <a href="/index.json" data-i18n="foot.index">Signed index</a>
+    <a href="https://github.com/fabriziosalmi/lmget/security/policy" target="_blank" rel="noopener noreferrer" data-i18n="foot.security">Security</a>
+    <a href="https://fabriziosalmi.github.io/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>
   </nav>
-  <span>Apache-2.0</span>
+  <div class="foot-meta">
+    <button type="button" class="foot-btn" id="theme-toggle" hidden>Dark</button>
+    <button type="button" class="foot-btn" id="lang-toggle" hidden>Italiano</button>
+    <span>Apache-2.0</span>
+  </div>
 </footer>
 </body>
 </html>
