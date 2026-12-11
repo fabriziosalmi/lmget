@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: software
+message: "If you use lmget in research, benchmarks, or production documentation, please cite it as below."
+title: "lmget"
+abstract: "Get open models from their sources, verified."
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/lmget"
+url: "https://github.com/fabriziosalmi/lmget"
+license: "Apache-2.0"
+version: "0.5.1"
+date-released: "2026-12-03"
+keywords:
+  - "go"
+  - "open-source"
