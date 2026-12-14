@@ -220,7 +220,7 @@ func (c *Client) export(plan *Plan, t Target) (string, []string, error) {
 
 func (c *Client) exportHF(plan *Plan) (string, []string, error) {
 	var links []string
-	repoDir := filepath.Join(HFCacheDir(), "models--"+strings.ReplaceAll(plan.Ref.Repo, "/", "--"))
+	repoDir := hfRepoDir(plan.Ref.Repo)
 	snap := filepath.Join(repoDir, "snapshots", plan.Commit)
 	for _, f := range plan.Selected() {
 		etag := f.SHA256 // huggingface_hub names LFS blobs by sha256, others by git id

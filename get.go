@@ -274,6 +274,13 @@ func (c *Client) getFile(ctx context.Context, ref Ref, commit string, f *File, d
 	if f.data != nil {
 		err = writeFileAtomic(part, f.data)
 		cnt.done.Store(int64(len(f.data)))
+	} else if tmp, s, ok := c.fromHFCache(ctx, ref, commit, *f, part, &cnt); ok {
+		// already on this machine: it replaces an unfinished download of the file
+		if rerr := os.Rename(tmp, part); rerr != nil {
+			os.Remove(tmp)
+			err = diskErr(rerr)
+		}
+		f.From, sum = HFCacheOrigin, s
 	} else {
 		// first the user's origins; a plan from the index has no source URL
 		err = noOrigin()
