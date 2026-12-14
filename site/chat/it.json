@@ -4126,6 +4126,37 @@
       ]
     },
     {
+      "id": "already-downloaded",
+      "question": "Ho già scaricato il modello con un altro strumento: lmget lo riscarica?",
+      "source": "README.md#usage",
+      "keywords": [
+        "gia scaricato",
+        "gia il modello",
+        "gia nella cache",
+        "scarica di nuovo",
+        "scaricato con transformers",
+        "scaricato con huggingface-cli",
+        "scaricato con hf download",
+        "riusa la cache",
+        "riutilizza la cache",
+        "gia in cache",
+        "li riusa"
+      ],
+      "answers": [
+        "No, se è nella cache di Hugging Face. lmget prende il file da lì (`from=hf-cache` nel log), ne fa una copia propria e la controlla con gli hash pubblicati da Hugging Face, come per un download. Se i byte non corrispondono, scarica il file.\n\nSu macOS la copia è un clone e non occupa altro spazio. I file dell'altro strumento non vengono modificati."
+      ],
+      "suggest": [
+        "hf-cache",
+        "disk-space"
+      ],
+      "tests": [
+        "ho già scaricato il modello con huggingface-cli, lmget lo riscarica?",
+        "lmget riusa i modelli già nella cache di hugging face?",
+        "ho già il modello scaricato con transformers",
+        "era già nella cache, lo scarica di nuovo?"
+      ]
+    },
+    {
       "id": "disk-space",
       "question": "Quanto spazio su disco serve a lmget?",
       "source": "README.md#usage",
