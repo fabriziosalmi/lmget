@@ -17,6 +17,27 @@ func hfRepoDir(repo string) string {
 	return filepath.Join(HFCacheDir(), "models--"+strings.ReplaceAll(repo, "/", "--"))
 }
 
+// cacheServes reports whether path, with its symlinks resolved, is a file of
+// the Hugging Face cache itself with exactly f's bytes, and not lmget's blob.
+func (c *Client) cacheServes(path string, f File) bool {
+	root, err := filepath.EvalSymlinks(HFCacheDir())
+	if err != nil {
+		return false
+	}
+	real, err := filepath.EvalSymlinks(path)
+	if err != nil || !strings.HasPrefix(real, root+string(os.PathSeparator)) {
+		return false
+	}
+	fi, err := os.Stat(real)
+	if err != nil {
+		return false
+	}
+	if own, err := os.Stat(c.store.BlobPath(f.SHA256)); err == nil && os.SameFile(own, fi) {
+		return false
+	}
+	return hasContent(real, f.Size, f.SHA256)
+}
+
 // fromHFCache takes a file of a Hugging Face model from the Hugging Face
 // cache, when another tool already downloaded it there, instead of fetching
 // it again. Only the same repository's directory is looked at: the blob named

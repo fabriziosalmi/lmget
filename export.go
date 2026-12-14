@@ -223,6 +223,10 @@ func (c *Client) exportHF(plan *Plan) (string, []string, error) {
 	repoDir := hfRepoDir(plan.Ref.Repo)
 	snap := filepath.Join(repoDir, "snapshots", plan.Commit)
 	for _, f := range plan.Selected() {
+		dst := filepath.Join(snap, filepath.FromSlash(f.Path))
+		if dfi, err := os.Lstat(dst); err == nil && !(copiesAreLinks && dfi.Mode().IsRegular()) && c.cacheServes(dst, f) {
+			continue // another tool's download, in whatever layout: neither changed nor recorded, so rm leaves it
+		}
 		etag := f.SHA256 // huggingface_hub names LFS blobs by sha256, others by git id
 		if f.GitSHA1 != "" {
 			etag = f.GitSHA1
@@ -242,6 +246,8 @@ func (c *Client) exportHF(plan *Plan) (string, []string, error) {
 		case same(storeBlob, blob): // ours from an earlier run
 		case fi.Mode().IsRegular() && hasContent(blob, f.Size, f.SHA256):
 			mine = false // huggingface_hub's own download, with the right bytes
+		case c.cacheServes(blob, f):
+			mine = false // the same, as a link to the cache's shared blobs (huggingface_hub 2)
 		default: // wrong bytes, wrong size or not a file: serve the verified ones
 			os.Remove(blob)
 			if err := linkOrSymlink(storeBlob, blob); err != nil {
@@ -251,7 +257,6 @@ func (c *Client) exportHF(plan *Plan) (string, []string, error) {
 		if mine {
 			links = append(links, blob)
 		}
-		dst := filepath.Join(snap, filepath.FromSlash(f.Path))
 		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
 			return snap, links, diskErr(err)
 		}
