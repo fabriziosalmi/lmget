@@ -93,6 +93,7 @@ dir-target	Can I save the model into a folder of my choice?
 hf-cache	Where is the Hugging Face cache, and will transformers find the model?
 store	Where does lmget keep its files?
 targets	Where does lmget put the models?
+already-downloaded	I already downloaded the model with another tool: will lmget download it again?
 disk-space	How much disk space does lmget need?
 resume	What if a download is interrupted?
 speed	Can lmget download faster?

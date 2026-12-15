@@ -93,6 +93,7 @@ dir-target	Posso salvare il modello in una cartella a mia scelta?
 hf-cache	Dov'è la cache di Hugging Face, e transformers troverà il modello?
 store	Dove tiene i suoi file lmget?
 targets	Dove mette i modelli lmget?
+already-downloaded	Ho già scaricato il modello con un altro strumento: lmget lo riscarica?
 disk-space	Quanto spazio su disco serve a lmget?
 resume	E se un download si interrompe?
 speed	lmget può scaricare più veloce?

@@ -4080,6 +4080,38 @@
       ]
     },
     {
+      "id": "already-downloaded",
+      "question": "I already downloaded the model with another tool: will lmget download it again?",
+      "source": "README.md#usage",
+      "keywords": [
+        "already downloaded",
+        "already have the model",
+        "already in the cache",
+        "download it again",
+        "downloaded with transformers",
+        "downloaded with huggingface-cli",
+        "downloaded with hf download",
+        "reuse the cache",
+        "reuse existing files",
+        "second download",
+        "fetch it twice",
+        "download it twice"
+      ],
+      "answers": [
+        "Not if it is in the Hugging Face cache. lmget takes the file from there (`from=hf-cache` in the log), makes its own copy and checks it against the hashes Hugging Face publishes, like a download. If the bytes do not match, it downloads the file.\n\nOn macOS the copy is a clone and takes no extra space. The other tool's files are not changed."
+      ],
+      "suggest": [
+        "hf-cache",
+        "disk-space"
+      ],
+      "tests": [
+        "I already downloaded the model with huggingface-cli, will lmget download it again?",
+        "does lmget reuse the models already in the hugging face cache?",
+        "I already have the model from transformers",
+        "will it reuse existing files"
+      ]
+    },
+    {
       "id": "disk-space",
       "question": "How much disk space does lmget need?",
       "source": "README.md#usage",
