@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/fabriziosalmi/lmget"
 url: "https://github.com/fabriziosalmi/lmget"
 license: "Apache-2.0"
-version: "0.5.1"
-date-released: "2026-12-03"
+version: "0.5.2"
+date-released: "2026-12-15"
 keywords:
   - "go"
   - "open-source"
