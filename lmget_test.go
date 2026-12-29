@@ -155,10 +155,32 @@ func (c *countingWriter) Write(b []byte) (int, error) {
 	return n, nil
 }
 
+// randBytes is random data that checkFormat never takes for a pickle: the
+// first byte is 0, which is no pickle opcode, no PROTO header (0x80) and no
+// zip signature, so neither the header check nor the opcode walk can match.
 func randBytes(n int) []byte {
 	b := make([]byte, n)
 	rand.Read(b)
+	if n > 0 {
+		b[0] = 0
+	}
 	return b
+}
+
+// Random test data must never read as a pickle, or checkFormat refuses a
+// file a test expects to pass and the test fails by chance (about 3 random
+// files in 10,000 did: a PROTO header or a well-formed opcode walk). 20,000
+// files make the chance that this test misses a regression below 0.2%.
+func TestRandomTestDataIsNeverAPickle(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "f.dat")
+	for i := range 20000 {
+		if err := os.WriteFile(p, randBytes(1000+i%21), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := checkFormat(p, "f.dat", false); err != nil {
+			t.Fatalf("file %d: %v", i, err)
+		}
+	}
 }
 
 func newTestClient(t *testing.T, srv *httptest.Server, home string) *Client {
